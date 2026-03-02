@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bikes Catalog - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <% if (user) { %>
+                        <li><a href="/dashboard">Dashboard</a></li>
+                        <li><a href="/auth/logout">Logout</a></li>
+                    <% } else { %>
+                        <li><a href="/auth/login">Login</a></li>
+                        <li><a href="/auth/register">Register</a></li>
+                    <% } %>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Our Bike Collection</h1>
+            <div class="bike-grid">
+                <% bikes.forEach(bike => { %>
+                    <div class="bike-card">
+                        <img src="<%= bike.image %>" alt="<%= bike.name %>" class="bike-image">
+                        <div class="bike-info">
+                            <h3><%= bike.name %></h3>
+                            <p class="bike-brand"><%= bike.brand %> <%= bike.model %></p>
+                            <div class="bike-details">
+                                <div class="rating">
+                                    <span class="stars">★</span>
+                                    <span><%= bike.rating %>/5</span>
+                                </div>
+                                <div class="speed">
+                                    <span>⚡</span>
+                                    <span><%= bike.speed %></span>
+                                </div>
+                            </div>
+                            <p class="bike-description"><%= bike.description %></p>
+                            <div class="bike-price">
+                                <span class="price">₹<%= bike.pricePerDay %>/day</span>
+                            </div>
+                            <a href="/bikes/<%= bike._id %>" class="btn">View Details</a>
+                        </div>
+                    </div>
+                <% }) %>
+            </div>
+            <% if (bikes.length === 0) { %>
+                <p class="no-bikes">No bikes available at the moment.</p>
+            <% } %>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

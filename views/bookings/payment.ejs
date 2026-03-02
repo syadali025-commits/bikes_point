@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="payment-container">
+                <h1>Complete Your Payment</h1>
+                
+                <div class="booking-summary">
+                    <h2>Booking Details</h2>
+                    <div class="summary-item">
+                        <span>Bike:</span>
+                        <span><%= booking.bike.name %></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>Start Date:</span>
+                        <span><%= booking.startDate.toLocaleDateString() %></span>
+                    </div>
+                    <div class="summary-item">
+                        <span>End Date:</span>
+                        <span><%= booking.endDate.toLocaleDateString() %></span>
+                    </div>
+                    <div class="summary-item total">
+                        <span>Total Amount:</span>
+                        <span>₹<%= booking.totalPrice %></span>
+                    </div>
+                </div>
+
+                <div class="payment-method">
+                    <h2>Scan QR Code to Pay</h2>
+                    <div class="qr-code">
+                        <img src="/bike_images/payment_qr.jpeg" alt="Payment QR Code" class="qr-image" 
+                             onerror="console.log('QR image not found'); this.alt='QR Code - Scan to Pay';">
+                    </div>
+                    <p class="payment-instructions">
+                        Scan the QR code above using any payment app to complete your booking.
+                        After payment, click the "Confirm Payment" button below.
+                    </p>
+                </div>
+
+                <form action="/bookings/payment/<%= booking._id %>" method="POST" class="payment-form">
+                    <button type="submit" class="btn btn-primary">Confirm Payment</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

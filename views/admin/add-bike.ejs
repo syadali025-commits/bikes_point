@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Bike - BikesPoint Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint Admin</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/admin/dashboard">Dashboard</a></li>
+                    <li><a href="/admin/bikes" class="active">Bikes</a></li>
+                    <li><a href="/admin/bookings">Bookings</a></li>
+                    <li><a href="/admin/users">Users</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="form-container">
+                <h1>Add New Bike</h1>
+                
+                <% if (error) { %>
+                    <div class="error-message"><%= error %></div>
+                <% } %>
+
+                <form action="/admin/bikes/add" method="POST" class="bike-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Bike Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="brand">Brand</label>
+                            <input type="text" id="brand" name="brand" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="model">Model</label>
+                            <input type="text" id="model" name="model" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pricePerDay">Price per Day (₹)</label>
+                            <input type="number" id="pricePerDay" name="pricePerDay" min="800" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="rating">Rating (1-5)</label>
+                            <input type="number" id="rating" name="rating" min="1" max="5" step="0.1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="speed">Speed</label>
+                            <input type="text" id="speed" name="speed" placeholder="e.g., 150 km/h" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image">Image Path</label>
+                        <input type="text" id="image" name="image" placeholder="/bike_images/bike-name.jpg" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" rows="4" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Add Bike</button>
+                        <a href="/admin/bikes" class="btn btn-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint Admin Panel. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

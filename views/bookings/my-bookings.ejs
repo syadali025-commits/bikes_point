@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>My Bookings</h1>
+            
+            <% if (bookings.length === 0) { %>
+                <div class="no-bookings">
+                    <p>You haven't made any bookings yet.</p>
+                    <a href="/bikes" class="btn">Browse Bikes</a>
+                </div>
+            <% } else { %>
+                <div class="bookings-list">
+                    <% bookings.forEach(booking => { %>
+                        <div class="booking-card">
+                            <div class="booking-header">
+                                <h3><%= booking.bike.name %></h3>
+                                <span class="booking-status status-<%= booking.status %>">
+                                    <%= booking.status.charAt(0).toUpperCase() + booking.status.slice(1) %>
+                                </span>
+                            </div>
+                            
+                            <div class="booking-info">
+                                <div class="info-row">
+                                    <span>Booking ID:</span>
+                                    <span><%= booking._id %></span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Start Date:</span>
+                                    <span><%= booking.startDate.toLocaleDateString() %></span>
+                                </div>
+                                <div class="info-row">
+                                    <span>End Date:</span>
+                                    <span><%= booking.endDate.toLocaleDateString() %></span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Total Amount:</span>
+                                    <span>₹<%= booking.totalPrice %></span>
+                                </div>
+                                <div class="info-row">
+                                    <span>Payment Status:</span>
+                                    <span class="payment-status payment-<%= booking.paymentStatus %>">
+                                        <%= booking.paymentStatus.charAt(0).toUpperCase() + booking.paymentStatus.slice(1) %>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="booking-actions">
+                                <% if (booking.status === 'confirmed') { %>
+                                    <form action="/bookings/cancel/<%= booking._id %>" method="POST" 
+                                          onsubmit="return confirm('Are you sure you want to cancel this booking?')">
+                                        <button type="submit" class="btn btn-danger">Cancel Booking</button>
+                                    </form>
+                                <% } %>
+                            </div>
+                        </div>
+                    <% }) %>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 BikesPoint. All rights reserved from Government</p>
+        </div>
+    </footer>
+</body>
+</html>

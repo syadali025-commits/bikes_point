@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="success-container">
+                <div class="success-icon">✓</div>
+                <h1>Booking Confirmed!</h1>
+                <p>Your bike booking has been successfully confirmed.</p>
+                
+                <div class="booking-details">
+                    <h2>Booking Information</h2>
+                    <div class="detail-item">
+                        <span>Booking ID:</span>
+                        <span><%= booking._id %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Bike:</span>
+                        <span><%= booking.bike.name %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Start Date:</span>
+                        <span><%= booking.startDate.toLocaleDateString() %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>End Date:</span>
+                        <span><%= booking.endDate.toLocaleDateString() %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Total Amount:</span>
+                        <span>₹<%= booking.totalPrice %></span>
+                    </div>
+                    <div class="detail-item">
+                        <span>Payment Status:</span>
+                        <span class="status-paid">Paid</span>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/bookings/my-bookings" class="btn">View My Bookings</a>
+                    <a href="/bikes" class="btn btn-secondary">Book Another Bike</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

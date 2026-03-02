@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .login-container {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/bike_images/background_image1.jpg') center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .login-form {
+            position: relative;
+            overflow: hidden;
+        }
+        .login-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo-section img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 3px solid #e74c3c;
+        }
+        .form-content {
+            position: relative;
+            z-index: 1;
+        }
+        .login-options {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        .option-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e74c3c;
+            background: transparent;
+            color: #e74c3c;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .option-btn.active {
+            background: #e74c3c;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="auth-form login-form">
+            <div class="form-content">
+                <div class="logo-section">
+                    <img src="/bike_images/YAMAHA MT15.webp" alt="BikesPoint Logo">
+                    <h1 style="color: #2c3e50; margin-bottom: 0.5rem;">BikesPoint</h1>
+                    <p style="color: #7f8c8d; margin-bottom: 1rem;">Premium Bike Rental Service</p>
+                </div>
+
+                <div class="login-options">
+                    <button class="option-btn active" onclick="setLoginType('user')">User Login</button>
+                    <button class="option-btn" onclick="setLoginType('admin')">Admin Login</button>
+                </div>
+
+                <% if (error) { %>
+                    <div class="error-message"><%= error %></div>
+                <% } %>
+
+                <form id="userLoginForm" action="/auth/login" method="POST">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn">Login as User</button>
+                </form>
+
+                <form id="adminLoginForm" action="/auth/admin-login" method="POST" style="display: none;">
+                    <div class="form-group">
+                        <label for="adminEmail">Admin Email</label>
+                        <input type="email" id="adminEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminCode">Admin Code</label>
+                        <input type="text" id="adminCode" name="adminCode" required>
+                    </div>
+                    <button type="submit" class="btn">Login as Admin</button>
+                </form>
+
+                <p>Don't have an account? <a href="/auth/register" style="color: #e74c3c;">Register here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setLoginType(type) {
+            const userBtn = document.querySelector('.option-btn');
+            const adminBtn = document.querySelectorAll('.option-btn')[1];
+            const userForm = document.getElementById('userLoginForm');
+            const adminForm = document.getElementById('adminLoginForm');
+
+            if (type === 'user') {
+                userBtn.classList.add('active');
+                adminBtn.classList.remove('active');
+                userForm.style.display = 'block';
+                adminForm.style.display = 'none';
+            } else {
+                userBtn.classList.remove('active');
+                adminBtn.classList.add('active');
+                userForm.style.display = 'none';
+                adminForm.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

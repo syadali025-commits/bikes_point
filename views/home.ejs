@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikesPoint - Premium Bike Rentals</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/" class="active">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <% if (user) { %>
+                        <li><a href="/dashboard">Dashboard</a></li>
+                        <li><a href="/auth/logout">Logout</a></li>
+                    <% } else { %>
+                        <li><a href="/auth/login">Login</a></li>
+                        <li><a href="/auth/register">Register</a></li>
+                    <% } %>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Welcome to BikesPoint</h1>
+                <p>Premium Bike Rentals at Affordable Prices</p>
+                <div class="hero-buttons">
+                    <% if (user) { %>
+                        <a href="/bikes" class="btn btn-primary">Browse Bikes</a>
+                        <a href="/dashboard" class="btn btn-secondary">My Dashboard</a>
+                    <% } else { %>
+                        <a href="/bikes" class="btn btn-primary">Browse Bikes</a>
+                        <a href="/auth/register" class="btn btn-secondary">Register Now</a>
+                    <% } %>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Why Choose BikesPoint?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🏍️</div>
+                        <h3>Premium Bikes</h3>
+                        <p>Wide range of high-quality bikes from top brands</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Affordable Prices</h3>
+                        <p>Competitive rates starting from ₹800 per day</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📅</div>
+                        <h3>Easy Booking</h3>
+                        <p>Simple online booking with calendar selection</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>Secure Payment</h3>
+                        <p>Safe and secure payment options</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <h2>Ready to Ride?</h2>
+                <p>Join thousands of satisfied customers who trust BikesPoint for their rental needs.</p>
+                <a href="/bikes" class="btn btn-primary">Explore Our Fleet</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

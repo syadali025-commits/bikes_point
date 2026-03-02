@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= bike.name %> - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <% if (user) { %>
+                        <li><a href="/dashboard">Dashboard</a></li>
+                        <li><a href="/auth/logout">Logout</a></li>
+                    <% } else { %>
+                        <li><a href="/auth/login">Login</a></li>
+                        <li><a href="/auth/register">Register</a></li>
+                    <% } %>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="bike-detail">
+                <div class="bike-image-container">
+                    <img src="<%= bike.image %>" alt="<%= bike.name %>" class="bike-detail-image">
+                </div>
+                <div class="bike-detail-info">
+                    <h1><%= bike.name %></h1>
+                    <p class="bike-brand"><%= bike.brand %> <%= bike.model %></p>
+                    
+                    <div class="bike-specs">
+                        <div class="spec-item">
+                            <span class="spec-label">Rating:</span>
+                            <span class="spec-value">★ <%= bike.rating %>/5</span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Speed:</span>
+                            <span class="spec-value">⚡ <%= bike.speed %></span>
+                        </div>
+                        <div class="spec-item">
+                            <span class="spec-label">Price:</span>
+                            <span class="spec-value price-highlight">₹<%= bike.pricePerDay %>/day</span>
+                        </div>
+                    </div>
+                    
+                    <div class="bike-description">
+                        <h3>Description</h3>
+                        <p><%= bike.description %></p>
+                    </div>
+                    
+                    <% if (user) { %>
+                        <a href="/bookings/new/<%= bike._id %>" class="btn btn-primary">Book Now</a>
+                    <% } else { %>
+                        <a href="/auth/login" class="btn btn-primary">Login to Book</a>
+                    <% } %>
+                    
+                    <a href="/bikes" class="btn btn-secondary">Back to Catalog</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 BikesPoint. All rights reserved From Government.</p>
+        </div>
+    </footer>
+</body>
+</html>

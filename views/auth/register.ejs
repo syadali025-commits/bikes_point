@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .register-container {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('/bike_images/background_image1.jpg') center/cover;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .register-form {
+            position: relative;
+            overflow: hidden;
+        }
+        .register-form::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .logo-section img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+            border: 3px solid #e74c3c;
+        }
+        .register-type {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        .type-btn {
+            padding: 0.5rem 1rem;
+            border: 2px solid #e74c3c;
+            background: transparent;
+            color: #e74c3c;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .type-btn.active {
+            background: #e74c3c;
+            color: white;
+        }
+        .form-content {
+            position: relative;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="register-container">
+        <div class="auth-form register-form">
+            <div class="form-content">
+                <div class="logo-section">
+                    <img src="/bike_images/YAMAHA MT15.webp" alt="BikesPoint Logo">
+                    <h1 style="color: #2c3e50; margin-bottom: 0.5rem;">BikesPoint</h1>
+                    <p style="color: #7f8c8d; margin-bottom: 1rem;">Premium Bike Rental Service</p>
+                </div>
+
+                <div class="register-type">
+                    <button class="type-btn active" onclick="setRegisterType('user')">User Register</button>
+                    <button class="type-btn" onclick="setRegisterType('admin')">Admin Register</button>
+                </div>
+
+                <% if (error) { %>
+                    <div class="error-message"><%= error %></div>
+                <% } %>
+
+                <form id="userRegisterForm" action="/auth/register" method="POST">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                    <button type="submit" class="btn">Register as User</button>
+                </form>
+
+                <form id="adminRegisterForm" action="/auth/admin-register" method="POST" style="display: none;">
+                    <div class="form-group">
+                        <label for="adminName">Full Name</label>
+                        <input type="text" id="adminName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminEmail">Email</label>
+                        <input type="email" id="adminEmail" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPhone">Phone Number</label>
+                        <input type="tel" id="adminPhone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" name="password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminConfirmPassword">Confirm Password</label>
+                        <input type="password" id="adminConfirmPassword" name="confirmPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminCode">Admin Code</label>
+                        <input type="text" id="adminCode" name="adminCode" placeholder="Enter admin code" required>
+                    </div>
+                    <button type="submit" class="btn">Register as Admin</button>
+                </form>
+
+                <p>Already have an account? <a href="/auth/login" style="color: #e74c3c;">Login here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setRegisterType(type) {
+            const userBtn = document.querySelector('.type-btn');
+            const adminBtn = document.querySelectorAll('.type-btn')[1];
+            const userForm = document.getElementById('userRegisterForm');
+            const adminForm = document.getElementById('adminRegisterForm');
+
+            if (type === 'user') {
+                userBtn.classList.add('active');
+                adminBtn.classList.remove('active');
+                userForm.style.display = 'block';
+                adminForm.style.display = 'none';
+            } else {
+                userBtn.classList.remove('active');
+                adminBtn.classList.add('active');
+                userForm.style.display = 'none';
+                adminForm.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

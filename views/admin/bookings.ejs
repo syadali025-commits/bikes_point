@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Bookings - BikesPoint Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint Admin</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/admin/dashboard">Dashboard</a></li>
+                    <li><a href="/admin/bikes">Bikes</a></li>
+                    <li><a href="/admin/bookings" class="active">Bookings</a></li>
+                    <li><a href="/admin/users">Users</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Manage Bookings</h1>
+
+            <% if (bookings.length === 0) { %>
+                <div class="no-items">
+                    <p>No bookings found.</p>
+                </div>
+            <% } else { %>
+                <div class="bookings-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>User</th>
+                                <th>Email</th>
+                                <th>Bike</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                                <th>Total Price</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <% bookings.forEach(booking => { %>
+                                <tr>
+                                    <td><%= booking._id.toString().substring(0, 8) %>...</td>
+                                    <td><%= booking.user.name %></td>
+                                    <td><%= booking.user.email %></td>
+                                    <td><%= booking.bike.name %></td>
+                                    <td><%= booking.startDate.toLocaleDateString() %></td>
+                                    <td><%= booking.endDate.toLocaleDateString() %></td>
+                                    <td>₹<%= booking.totalPrice %></td>
+                                    <td>
+                                        <span class="payment-status payment-<%= booking.paymentStatus %>">
+                                            <%= booking.paymentStatus %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="status-badge status-<%= booking.status %>">
+                                            <%= booking.status %>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form action="/admin/bookings/update/<%= booking._id %>" method="POST" class="status-form">
+                                            <select name="status" onchange="this.form.submit()">
+                                                <option value="pending" <%= booking.status === 'pending' ? 'selected' : '' %>>Pending</option>
+                                                <option value="confirmed" <%= booking.status === 'confirmed' ? 'selected' : '' %>>Confirmed</option>
+                                                <option value="cancelled" <%= booking.status === 'cancelled' ? 'selected' : '' %>>Cancelled</option>
+                                            </select>
+                                        </form>
+                                    </td>
+                                </tr>
+                            <% }) %>
+                        </tbody>
+                    </table>
+                </div>
+            <% } %>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint Admin Panel. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

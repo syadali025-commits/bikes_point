@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book <%= bike.name %> - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <li><a href="/dashboard">Dashboard</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="booking-form">
+                <h1>Book <%= bike.name %></h1>
+                
+                <div class="bike-summary">
+                    <img src="<%= bike.image %>" alt="<%= bike.name %>" class="bike-thumbnail">
+                    <div class="bike-info">
+                        <h3><%= bike.name %></h3>
+                        <p>Price: ₹<%= bike.pricePerDay %>/day</p>
+                        <p>Rating: ★ <%= bike.rating %>/5</p>
+                    </div>
+                </div>
+
+                <% if (error) { %>
+                    <div class="error-message"><%= error %></div>
+                <% } %>
+
+                <form action="/bookings/new/<%= bike._id %>" method="POST" class="booking-details">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <input type="date" id="startDate" name="startDate" required 
+                                   min="<%= new Date().toISOString().split('T')[0] %>">
+                        </div>
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <input type="date" id="endDate" name="endDate" required 
+                                   min="<%= new Date().toISOString().split('T')[0] %>">
+                        </div>
+                    </div>
+                    
+                    <div class="price-calculation">
+                        <p>Total days: <span id="totalDays">0</span></p>
+                        <p>Total price: ₹<span id="totalPrice">0</span></p>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Proceed to Payment</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Force cache refresh
+        console.log('Loading booking calculation script...');
+        
+        // Bike price data
+        window.bikePricePerDay = <%- JSON.stringify(bike.pricePerDay) %>;
+        
+        // Initialize elements
+        const startDateInput = document.getElementById('startDate');
+        const endDateInput = document.getElementById('endDate');
+        const totalDaysSpan = document.getElementById('totalDays');
+        const totalPriceSpan = document.getElementById('totalPrice');
+
+        // Calculate price function
+        window.calculatePrice = function() {
+            const startDate = new Date(startDateInput.value);
+            const endDate = new Date(endDateInput.value);
+            
+            console.log('=== CALCULATION DEBUG ===');
+            console.log('Start Date:', startDate);
+            console.log('End Date:', endDate);
+            console.log('Bike Price Per Day:', window.bikePricePerDay);
+            
+            if (startDate && endDate && endDate >= startDate) {
+                const timeDiff = endDate - startDate;
+                const days = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+                const totalPrice = days * window.bikePricePerDay;
+                
+                console.log('Time Diff (ms):', timeDiff);
+                console.log('Time Diff (days):', timeDiff / (1000 * 60 * 60 * 24));
+                console.log('Calculated Days:', days);
+                console.log('Total Price:', totalPrice);
+                
+                totalDaysSpan.textContent = days;
+                totalPriceSpan.textContent = totalPrice;
+            } else {
+                totalDaysSpan.textContent = '0';
+                totalPriceSpan.textContent = '0';
+            }
+        };
+
+        // Event listeners
+        startDateInput.addEventListener('change', function() {
+            endDateInput.min = startDateInput.value;
+            window.calculatePrice();
+        });
+
+        endDateInput.addEventListener('change', window.calculatePrice);
+        
+        // Initial calculation if dates are pre-filled
+        if (startDateInput.value && endDateInput.value) {
+            window.calculatePrice();
+        }
+    </script>
+</body>
+</html>

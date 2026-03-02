@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint Admin</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/admin/dashboard" class="active">Dashboard</a></li>
+                    <li><a href="/admin/bikes">Bikes</a></li>
+                    <li><a href="/admin/bookings">Bookings</a></li>
+                    <li><a href="/admin/users">Users</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="dashboard-welcome">
+                <h1>Admin Dashboard</h1>
+                <p>Welcome back, <%= user.name %>! Manage your bike rental business.</p>
+            </div>
+
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🏍️</div>
+                    <div class="stat-info">
+                        <h3><%= stats.totalBikes %></h3>
+                        <p>Total Bikes</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <h3><%= stats.totalBookings %></h3>
+                        <p>Total Bookings</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3><%= stats.totalUsers %></h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Recent Bookings</h2>
+                <% if (recentBookings.length === 0) { %>
+                    <p>No recent bookings found.</p>
+                <% } else { %>
+                    <div class="bookings-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>User</th>
+                                    <th>Bike</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <% recentBookings.forEach(booking => { %>
+                                    <tr>
+                                        <td><%= booking._id.toString().substring(0, 8) %>...</td>
+                                        <td><%= booking.user.name %></td>
+                                        <td><%= booking.bike.name %></td>
+                                        <td><%= booking.startDate.toLocaleDateString() %></td>
+                                        <td><%= booking.endDate.toLocaleDateString() %></td>
+                                        <td>
+                                            <span class="status-badge status-<%= booking.status %>">
+                                                <%= booking.status %>
+                                            </span>
+                                        </td>
+                                        <td>₹<%= booking.totalPrice %></td>
+                                    </tr>
+                                <% }) %>
+                            </tbody>
+                        </table>
+                    </div>
+                <% } %>
+            </div>
+
+            <div class="admin-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-grid">
+                    <a href="/admin/bikes/add" class="action-card">
+                        <div class="action-icon">➕</div>
+                        <h3>Add New Bike</h3>
+                        <p>Add a new bike to your fleet</p>
+                    </a>
+                    
+                    <a href="/admin/bikes" class="action-card">
+                        <div class="action-icon">🏍️</div>
+                        <h3>Manage Bikes</h3>
+                        <p>Edit or remove bikes</p>
+                    </a>
+                    
+                    <a href="/admin/bookings" class="action-card">
+                        <div class="action-icon">📋</div>
+                        <h3>View Bookings</h3>
+                        <p>Manage all bookings</p>
+                    </a>
+                    
+                    <a href="/admin/users" class="action-card">
+                        <div class="action-icon">👥</div>
+                        <h3>Manage Users</h3>
+                        <p>View registered users</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint Admin Panel. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

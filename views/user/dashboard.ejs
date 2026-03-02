@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - BikesPoint</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="nav-container">
+                <div class="logo">
+                    <h1>BikesPoint</h1>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/bikes">Bikes</a></li>
+                    <li><a href="/dashboard" class="active">Dashboard</a></li>
+                    <li><a href="/auth/logout">Logout</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <div class="dashboard-welcome">
+                <h1>Welcome, <%= user.name %>!</h1>
+                <p>Manage your bike rentals and bookings from here.</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">🏍️</div>
+                    <div class="stat-info">
+                        <h3>Browse Bikes</h3>
+                        <p>Explore our collection of premium bikes</p>
+                        <a href="/bikes" class="btn">View Bikes</a>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-info">
+                        <h3>My Bookings</h3>
+                        <p>View and manage your current bookings</p>
+                        <a href="/bookings/my-bookings" class="btn">View Bookings</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-actions">
+                <h2>Quick Actions</h2>
+                <div class="action-grid">
+                    <a href="/bikes" class="action-card">
+                        <div class="action-icon">🔍</div>
+                        <h3>Find a Bike</h3>
+                        <p>Browse available bikes</p>
+                    </a>
+                    
+                    <a href="/bookings/my-bookings" class="action-card">
+                        <div class="action-icon">📅</div>
+                        <h3>My Bookings</h3>
+                        <p>View booking history</p>
+                    </a>
+                    
+                    <a href="/auth/logout" class="action-card">
+                        <div class="action-icon">🚪</div>
+                        <h3>Logout</h3>
+                        <p>Sign out of your account</p>
+                    </a>
+                </div>
+            </div>
+
+            <div class="user-info">
+                <h2>Account Information</h2>
+                <div class="info-card">
+                    <div class="info-item">
+                        <span>Name:</span>
+                        <span><%= user.name %></span>
+                    </div>
+                    <div class="info-item">
+                        <span>Email:</span>
+                        <span><%= user.email %></span>
+                    </div>
+                    <div class="info-item">
+                        <span>Account Type:</span>
+                        <span>User</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 BikesPoint. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
