@@ -174,42 +174,4 @@ router.get('/users', isAdmin, async (req, res) => {
     }
 });
 
-// Edit Bike Form
-router.get('/bikes/edit/:id', isAdmin, async (req, res) => {
-    try {
-        const bike = await Bike.findById(req.params.id);
-        if (!bike) {
-            return res.redirect('/admin/bikes');
-        }
-        res.render('admin/edit-bike', { bike, user: req.session.user, error: null });
-    } catch (error) {
-        console.error('Error loading bike for edit:', error);
-        res.redirect('/admin/bikes');
-    }
-});
-
-// Update Bike
-router.post('/bikes/edit/:id', isAdmin, async (req, res) => {
-    try {
-        const { name, brand, model, pricePerDay, rating, speed, description, image, available } = req.body;
-        
-        await Bike.findByIdAndUpdate(req.params.id, {
-            name,
-            brand,
-            model,
-            pricePerDay,
-            rating,
-            speed,
-            description,
-            image,
-            available: available === 'on'
-        });
-
-        res.redirect('/admin/bikes');
-    } catch (error) {
-        console.error('Error updating bike:', error);
-        res.redirect('/admin/bikes');
-    }
-});
-
 module.exports = router;
